@@ -20,12 +20,14 @@ Este archivo se versiona en GitHub y se etiqueta `prereg-010b` **antes** de ejec
 - **E⊥** = mediana de ‖(J_BC − J_TEC) P⊥‖ / ‖J_TEC P⊥‖ (error relativo del jacobiano transversal; P⊥ quita la dirección del flujo).
 - Secundarias: RMSE sobre y fuera de la órbita (N·m), error relativo del jacobiano fuera de la órbita.
 
-## Hipótesis en competencia
+## Hipótesis en competencia (y resultado nulo)
 
-- **H1, acercamiento al TEC:** las etiquetas del TEC llevan la realimentación de la BC hacia la del TEC. Predice, en los dos brazos DAgger
+- **H1, acercamiento al TEC:** las etiquetas del TEC llevan la realimentación de la BC hacia la del TEC. Predice, en DAGGER y DAGGER_filt
   frente a FT_eq: **E⊥ menor y G mayor**.
-- **H2, pérdida de ganancia correctiva:** el agregado reduce la ganancia de realimentación, como en el brazo NN. Predice: **G menor**, sin
-  descenso de E⊥.
+- **H2, pérdida de ganancia correctiva:** el agregado reduce la ganancia de realimentación, como en el brazo NN de E2. Predice, en DAGGER y
+  DAGGER_filt frente a FT_eq: **G menor, sin descenso de E⊥**.
+- **NO CONCLUYENTE:** ninguno de los dos patrones aparece en ambos brazos. Significa que la pérdida de DAgger no se explica por la
+  realimentación lineal sobre la órbita (podría estar fuera de la órbita o en la parte no lineal de la política).
 
 ## Regla de decisión
 
@@ -45,6 +47,12 @@ Este archivo se versiona en GitHub y se etiqueta `prereg-010b` **antes** de ejec
 
 ## Predicción declarada (la completa el autor antes de etiquetar)
 
-- Resultado esperado (H1:acercamiento al TEC: el error del jacobiano transversal (E⊥) baja y la ganancia (G) sube. / H2:pérdida de ganancia correctiva (como el brazo NN de E2): G baja y E⊥ no baja. / no concluyente): ____________________ — razón: ____________________
+Marque **una sola** opción cambiando `[ ]` por `[x]`, escriba la razón y la fecha. No modifique nada más del archivo.
 
-Fecha:28-nov-2026  Autor: Fidel Trejo Orozco
+- [ ] H1 — acercamiento al TEC: E⊥ baja y G sube en DAGGER y DAGGER_filt frente a FT_eq.
+- [X] H2 — pérdida de ganancia correctiva: G baja en DAGGER y DAGGER_filt frente a FT_eq, y E⊥ no baja en ninguno.
+- [ ] NO CONCLUYENTE — no aparece ninguno de los dos patrones en ambos brazos.
+
+Razón:Como en el brazo NN, espero que el agregado de DAgger reduzca la ganancia de realimentación, porque en E1–E2 menor ganancia coincidió con menor S_state y DAgger pierde S_state frente a FT_eq.
+
+Fecha: 30-nov-2026  Autor: Fidel Trejo Orozco
