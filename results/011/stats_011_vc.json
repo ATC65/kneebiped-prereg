@@ -1,0 +1,583 @@
+{
+ "created": "2026-12-07T18:27:05.216661",
+ "protocol": "ff6495bf7a363345",
+ "test_mode": false,
+ "n_map": 300,
+ "tol": 1e-06,
+ "deviation": "prereg_011_desviacion_01.md",
+ "deviation_sha256": "5937a61dc393eb97ce1668baad081ff64065c6fc80f3bbc11d950615423c48c6",
+ "shortcut_verification": [
+  {
+   "tag": "BC_bc2024",
+   "shortcut": 1,
+   "full": 1,
+   "same": true,
+   "how": "iteraci\u00f3n completa",
+   "s_shortcut": 46.5,
+   "s_full": 45.7
+  },
+  {
+   "tag": "BC_bc7",
+   "shortcut": 1,
+   "full": 1,
+   "same": true,
+   "how": "iteraci\u00f3n completa",
+   "s_shortcut": 46.7,
+   "s_full": 45.8
+  },
+  {
+   "tag": "SAC_BC_NOANCHOR_bc7",
+   "shortcut": 2,
+   "full": 2,
+   "same": true,
+   "how": "ciclo exacto j=93 p=18",
+   "s_shortcut": 17.5,
+   "s_full": 45.6
+  }
+ ],
+ "summary": [
+  {
+   "arm": "BC",
+   "n": 10,
+   "V": 9,
+   "V_c": 10,
+   "periodo300_1": 9,
+   "period_full_1": 10
+  },
+  {
+   "arm": "SAC_SCRATCH",
+   "n": 10,
+   "V": 0,
+   "V_c": 0,
+   "periodo300_1": 0,
+   "period_full_1": 0
+  },
+  {
+   "arm": "SAC_BC",
+   "n": 10,
+   "V": 9,
+   "V_c": 10,
+   "periodo300_1": 9,
+   "period_full_1": 10
+  },
+  {
+   "arm": "SAC_BC_NOANCHOR",
+   "n": 10,
+   "V": 0,
+   "V_c": 0,
+   "periodo300_1": 0,
+   "period_full_1": 0
+  },
+  {
+   "arm": "PPO_SCRATCH",
+   "n": 10,
+   "V": 0,
+   "V_c": 0,
+   "periodo300_1": 6,
+   "period_full_1": 6
+  },
+  {
+   "arm": "PPO_BC",
+   "n": 10,
+   "V": 8,
+   "V_c": 10,
+   "periodo300_1": 8,
+   "period_full_1": 10
+  },
+  {
+   "arm": "PPO_BC_NOANCHOR",
+   "n": 10,
+   "V": 2,
+   "V_c": 3,
+   "periodo300_1": 4,
+   "period_full_1": 5
+  }
+ ],
+ "changed_cases": [
+  {
+   "tag": "BC_bc2024",
+   "rho": 0.5921538807023106,
+   "fp_residual": 5.23691153334427e-16,
+   "period_300": 2,
+   "period_full_tec": 1.0,
+   "how_tec": "iteraci\u00f3n completa",
+   "valid": true,
+   "task_ok": true,
+   "period_full_end": 1.0,
+   "valid_strict": false,
+   "Vc": true
+  },
+  {
+   "tag": "SAC_BC_bc777",
+   "rho": 0.5863825759939633,
+   "fp_residual": 9.457282200365136e-16,
+   "period_300": 2,
+   "period_full_tec": 1.0,
+   "how_tec": "ciclo exacto j=84 p=66",
+   "valid": true,
+   "task_ok": true,
+   "period_full_end": 1.0,
+   "valid_strict": false,
+   "Vc": true
+  },
+  {
+   "tag": "PPO_BC_bc777",
+   "rho": 0.6051297798164857,
+   "fp_residual": 1.0235750533041806e-15,
+   "period_300": 2,
+   "period_full_tec": 1.0,
+   "how_tec": "ciclo exacto j=161 p=117",
+   "valid": true,
+   "task_ok": true,
+   "period_full_end": 1.0,
+   "valid_strict": false,
+   "Vc": true
+  },
+  {
+   "tag": "PPO_BC_bc5",
+   "rho": 0.8350747171063739,
+   "fp_residual": 1.875094052700647e-15,
+   "period_300": 2,
+   "period_full_tec": 1.0,
+   "how_tec": "iteraci\u00f3n completa",
+   "valid": false,
+   "task_ok": true,
+   "period_full_end": 1.0,
+   "valid_strict": false,
+   "Vc": true
+  },
+  {
+   "tag": "PPO_BC_NOANCHOR_bc314",
+   "rho": 0.7631323798448146,
+   "fp_residual": 5.228243596820409e-15,
+   "period_300": 2,
+   "period_full_tec": 1.0,
+   "how_tec": "ciclo exacto j=131 p=89",
+   "valid": false,
+   "task_ok": true,
+   "period_full_end": 1.0,
+   "valid_strict": false,
+   "Vc": true
+  }
+ ],
+ "families": {
+  "primaria_V": [
+   {
+    "contrast": "SAC_BC - SAC_BC_NOANCHOR",
+    "outcome": "V",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 9,
+    "b_valid": 0,
+    "n_pos": 9,
+    "n_neg": 0,
+    "p": 0.00390625,
+    "p_holm": 0.015625,
+    "verdict": "EFECTO POSITIVO"
+   },
+   {
+    "contrast": "SAC_BC - SAC_BC_NOANCHOR",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": 0.737,
+    "ci95": [
+     0.381,
+     0.768
+    ],
+    "n_pos": 9,
+    "n_neg": 1,
+    "p": 0.005859375,
+    "p_holm": 0.017578125,
+    "verdict": "EFECTO POSITIVO"
+   },
+   {
+    "contrast": "PPO_BC - PPO_BC_NOANCHOR",
+    "outcome": "V",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 8,
+    "b_valid": 2,
+    "n_pos": 8,
+    "n_neg": 2,
+    "p": 0.109375,
+    "p_holm": 0.21875,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "PPO_BC - PPO_BC_NOANCHOR",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": 0.07699999999999996,
+    "ci95": [
+     -0.04800000000000004,
+     0.17699999999999994
+    ],
+    "n_pos": 7,
+    "n_neg": 3,
+    "p": 0.275390625,
+    "p_holm": 0.275390625,
+    "verdict": "NO DETECTADO"
+   }
+  ],
+  "primaria_Vc": [
+   {
+    "contrast": "SAC_BC - SAC_BC_NOANCHOR",
+    "outcome": "V_c",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 10,
+    "b_valid": 0,
+    "n_pos": 10,
+    "n_neg": 0,
+    "p": 0.001953125,
+    "p_holm": 0.0078125,
+    "verdict": "EFECTO POSITIVO"
+   },
+   {
+    "contrast": "SAC_BC - SAC_BC_NOANCHOR",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": 0.737,
+    "ci95": [
+     0.381,
+     0.768
+    ],
+    "n_pos": 9,
+    "n_neg": 1,
+    "p": 0.005859375,
+    "p_holm": 0.017578125,
+    "verdict": "EFECTO POSITIVO"
+   },
+   {
+    "contrast": "PPO_BC - PPO_BC_NOANCHOR",
+    "outcome": "V_c",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 10,
+    "b_valid": 3,
+    "n_pos": 7,
+    "n_neg": 0,
+    "p": 0.015625,
+    "p_holm": 0.03125,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "PPO_BC - PPO_BC_NOANCHOR",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": 0.07699999999999996,
+    "ci95": [
+     -0.04800000000000004,
+     0.17699999999999994
+    ],
+    "n_pos": 7,
+    "n_neg": 3,
+    "p": 0.275390625,
+    "p_holm": 0.275390625,
+    "verdict": "NO DETECTADO"
+   }
+  ],
+  "secundaria_V": [
+   {
+    "contrast": "SAC_BC - SAC_SCRATCH",
+    "outcome": "V",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 9,
+    "b_valid": 0,
+    "n_pos": 9,
+    "n_neg": 0,
+    "p": 0.00390625,
+    "p_holm": 0.03125,
+    "verdict": "EFECTO POSITIVO"
+   },
+   {
+    "contrast": "SAC_BC - SAC_SCRATCH",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": 0.587,
+    "ci95": [
+     0.14200000000000002,
+     0.757
+    ],
+    "n_pos": 8,
+    "n_neg": 2,
+    "p": 0.013671875,
+    "p_holm": 0.08203125,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "PPO_BC - PPO_SCRATCH",
+    "outcome": "V",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 8,
+    "b_valid": 0,
+    "n_pos": 8,
+    "n_neg": 0,
+    "p": 0.0078125,
+    "p_holm": 0.0546875,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "PPO_BC - PPO_SCRATCH",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": -0.20499999999999996,
+    "ci95": [
+     -0.338,
+     -0.027000000000000024
+    ],
+    "n_pos": 2,
+    "n_neg": 8,
+    "p": 0.10546875,
+    "p_holm": 0.52734375,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "SAC_BC - BC",
+    "outcome": "V",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 9,
+    "b_valid": 9,
+    "n_pos": 1,
+    "n_neg": 1,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "SAC_BC - BC",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": 0.0050000000000000044,
+    "ci95": [
+     -0.019000000000000017,
+     0.02300000000000002
+    ],
+    "n_pos": 6,
+    "n_neg": 4,
+    "p": 0.76953125,
+    "p_holm": 1.0,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "PPO_BC - BC",
+    "outcome": "V",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 8,
+    "b_valid": 9,
+    "n_pos": 1,
+    "n_neg": 2,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "PPO_BC - BC",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": -0.03200000000000003,
+    "ci95": [
+     -0.05600000000000005,
+     0.013000000000000012
+    ],
+    "n_pos": 3,
+    "n_neg": 7,
+    "p": 0.220703125,
+    "p_holm": 0.8828125,
+    "verdict": "NO DETECTADO"
+   }
+  ],
+  "secundaria_Vc": [
+   {
+    "contrast": "SAC_BC - SAC_SCRATCH",
+    "outcome": "V_c",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 10,
+    "b_valid": 0,
+    "n_pos": 10,
+    "n_neg": 0,
+    "p": 0.001953125,
+    "p_holm": 0.015625,
+    "verdict": "EFECTO POSITIVO"
+   },
+   {
+    "contrast": "SAC_BC - SAC_SCRATCH",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": 0.587,
+    "ci95": [
+     0.14200000000000002,
+     0.757
+    ],
+    "n_pos": 8,
+    "n_neg": 2,
+    "p": 0.013671875,
+    "p_holm": 0.08203125,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "PPO_BC - PPO_SCRATCH",
+    "outcome": "V_c",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 10,
+    "b_valid": 0,
+    "n_pos": 10,
+    "n_neg": 0,
+    "p": 0.001953125,
+    "p_holm": 0.015625,
+    "verdict": "EFECTO POSITIVO"
+   },
+   {
+    "contrast": "PPO_BC - PPO_SCRATCH",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": -0.20499999999999996,
+    "ci95": [
+     -0.338,
+     -0.027000000000000024
+    ],
+    "n_pos": 2,
+    "n_neg": 8,
+    "p": 0.10546875,
+    "p_holm": 0.52734375,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "SAC_BC - BC",
+    "outcome": "V_c",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 10,
+    "b_valid": 10,
+    "n_pos": 0,
+    "n_neg": 0,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "SAC_BC - BC",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": 0.0050000000000000044,
+    "ci95": [
+     -0.019000000000000017,
+     0.02300000000000002
+    ],
+    "n_pos": 6,
+    "n_neg": 4,
+    "p": 0.76953125,
+    "p_holm": 1.0,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "PPO_BC - BC",
+    "outcome": "V_c",
+    "test": "mcnemar_exact",
+    "n": 10,
+    "a_valid": 10,
+    "b_valid": 10,
+    "n_pos": 0,
+    "n_neg": 0,
+    "p": 1.0,
+    "p_holm": 1.0,
+    "verdict": "NO DETECTADO"
+   },
+   {
+    "contrast": "PPO_BC - BC",
+    "outcome": "S",
+    "test": "wilcoxon",
+    "n": 10,
+    "median_diff": -0.03200000000000003,
+    "ci95": [
+     -0.05600000000000005,
+     0.013000000000000012
+    ],
+    "n_pos": 3,
+    "n_neg": 7,
+    "p": 0.220703125,
+    "p_holm": 0.8828125,
+    "verdict": "NO DETECTADO"
+   }
+  ]
+ },
+ "coherence_with_stats_011": [
+  {
+   "contrast": "SAC_BC - SAC_BC_NOANCHOR",
+   "outcome": "V",
+   "same": true
+  },
+  {
+   "contrast": "SAC_BC - SAC_BC_NOANCHOR",
+   "outcome": "S",
+   "same": true
+  },
+  {
+   "contrast": "PPO_BC - PPO_BC_NOANCHOR",
+   "outcome": "V",
+   "same": true
+  },
+  {
+   "contrast": "PPO_BC - PPO_BC_NOANCHOR",
+   "outcome": "S",
+   "same": true
+  },
+  {
+   "contrast": "SAC_BC - SAC_SCRATCH",
+   "outcome": "V",
+   "same": true
+  },
+  {
+   "contrast": "SAC_BC - SAC_SCRATCH",
+   "outcome": "S",
+   "same": true
+  },
+  {
+   "contrast": "PPO_BC - PPO_SCRATCH",
+   "outcome": "V",
+   "same": true
+  },
+  {
+   "contrast": "PPO_BC - PPO_SCRATCH",
+   "outcome": "S",
+   "same": true
+  },
+  {
+   "contrast": "SAC_BC - BC",
+   "outcome": "V",
+   "same": true
+  },
+  {
+   "contrast": "SAC_BC - BC",
+   "outcome": "S",
+   "same": true
+  },
+  {
+   "contrast": "PPO_BC - BC",
+   "outcome": "V",
+   "same": true
+  },
+  {
+   "contrast": "PPO_BC - BC",
+   "outcome": "S",
+   "same": true
+  }
+ ]
+}
